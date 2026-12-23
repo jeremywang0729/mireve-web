@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mireve（迷屿）— 正念故事与目标可视化伴听</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: rgba(255, 255, 255, 0.88);
+      --border: rgba(169, 124, 68, 0.16);
+      --text: #24211E;
+      --muted: #6C645A;
+      --accent: #A97C44;
+      --accent-soft: rgba(169, 124, 68, 0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at 50% 0%, #F4EBDD 0%, var(--bg) 48%, #EFE7DB 100%);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 56px 24px 72px; }
+    .brand {
+      letter-spacing: 0.28em;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    h1 { font-size: clamp(32px, 6vw, 44px); font-weight: 600; margin: 14px 0 12px; letter-spacing: -0.02em; }
+    .lead { font-size: 17px; color: var(--muted); max-width: 600px; margin: 0 0 32px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #CFA46C, #AA7D44);
+      color: #FFFDF9;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 32px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      backdrop-filter: blur(8px);
+    }
+    .card h2 { font-size: 16px; margin: 0 0 8px; }
+    .card p { font-size: 14px; color: var(--muted); margin: 0; }
+    .notice { font-size: 13px; color: var(--muted); background: var(--accent-soft); border-radius: 14px; padding: 14px 18px; }
+    footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; margin-right: 16px; }
+    .links { margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand">MIREVE · 迷屿</div>
+    <h1>把想过的日常，写进温柔的睡前声音</h1>
+    <p class="lead">Mireve（迷屿）是一款专注于正念放松、目标可视化与积极心理暗示的中文定制音频伴听应用，提供「晨雾暖瓷」与「暮蓝星夜」双主题静谧体验。</p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#download">即将登陆 App Store</a>
+      <a class="btn btn-secondary" href="./privacy.html">隐私政策</a>
+      <a class="btn btn-secondary" href="./terms.html">用户服务协议</a>
+    </div>
+
+    <section class="grid" aria-label="核心功能">
+      <article class="card">
+        <h2>专属定制故事</h2>
+        <p>通过轻量化引导问卷，将你的日常画面与期望转化为温和的第二人称伴听脚本与舒缓音频，并支持持续文字微调。</p>
+      </article>
+      <article class="card">
+        <h2>每日「今日一刻」</h2>
+        <p>每天 1–3 分钟简短引导与肯定语练习，适合晨起校准、午间放松或睡前安心入眠。</p>
+      </article>
+      <article class="card">
+        <h2>个人正念空间</h2>
+        <p>内置肯定语卡片、感恩日记、目标打卡追踪与自然白噪音混音，支持离线缓存随时聆听。</p>
+      </article>
+    </section>
+
+    <section class="card" id="download">
+      <h2>技术支持与联系我们</h2>
+      <p>如在使用、会员订阅、隐私权利行使或内容安全反馈过程中需要帮助，请联系客服邮箱：<a href="mailto:wangchen123490@163.com" style="color:var(--accent);">wangchen123490@163.com</a>。</p>
+    </section>
+
+    <p class="notice" style="margin-top:20px;">
+      合规声明：Mireve 生成的定制文本与语音均附带显式及隐式 AI 生成内容标识，仅供正念放松、目标可视化与积极心理陪伴体验，不作任何现实结果保证，不提供医疗诊断、心理治疗或金融投资建议。
+    </p>
+
+    <footer>
+      <div class="links">
+        <a href="./terms.html">用户服务协议</a>
+        <a href="./privacy.html">隐私政策</a>
+        <a href="mailto:wangchen123490@163.com">联系支持</a>
+      </div>
+      <div>主办单位：四川宏图凯捷科技有限公司（mireve.rzh.asia） · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">ICP 备案办理中</a> · App 备案办理中</div>
+    </footer>
+  </main>
+</body>
+</html>
