@@ -12,76 +12,163 @@
       --text: #24211E;
       --muted: #6C645A;
       --accent: #A97C44;
+      --accent-soft: rgba(169, 124, 68, 0.10);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "PingFang TC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.8;
     }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 48px 24px 64px; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 36px 24px 64px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
     a { color: var(--accent); text-decoration: none; }
+    .lang-switch { display: inline-flex; gap: 4px; padding: 3px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; }
+    .lang-btn { border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+    .lang-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
     h1 { font-size: 28px; margin: 12px 0 6px; }
     .meta { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px 22px;
-      margin-bottom: 16px;
-    }
+    section { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px 22px; margin-bottom: 16px; }
     h2 { font-size: 17px; margin: 0 0 10px; color: var(--accent); }
     p, li { font-size: 14.5px; margin: 6px 0; }
     ul { padding-left: 20px; margin: 6px 0; }
+    [data-lang] { display: none; }
+    html[lang="zh-Hans"] [data-lang="zh-Hans"],
+    html[lang="zh-Hant"] [data-lang="zh-Hant"],
+    html[lang="en"] [data-lang="en"] { display: block; }
+    html[lang="zh-Hans"] a[data-lang="zh-Hans"],
+    html[lang="zh-Hant"] a[data-lang="zh-Hant"],
+    html[lang="en"] a[data-lang="en"] { display: inline; }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <a href="./index.html">← 返回 Mireve 首页</a>
-    <h1>Mireve（迷屿）用户服务协议</h1>
-    <div class="meta">适用产品：Mireve（迷屿）iOS 简体中文版 · 更新日期：2026 年 12 月</div>
+    <div class="topbar">
+      <div>
+        <a data-lang="zh-Hans" href="./index.html?lang=zh-Hans">← 返回 Mireve 首页</a>
+        <a data-lang="zh-Hant" href="./index.html?lang=zh-Hant">← 返回 Mireve 首頁</a>
+        <a data-lang="en" href="./index.html?lang=en">← Back to Mireve</a>
+      </div>
+      <nav class="lang-switch" aria-label="Language">
+        <button class="lang-btn" data-set-lang="zh-Hans" type="button">简体中文</button>
+        <button class="lang-btn" data-set-lang="zh-Hant" type="button">繁體中文</button>
+        <button class="lang-btn" data-set-lang="en" type="button">English</button>
+      </nav>
+    </div>
 
-    <section>
-      <h2>一、服务定位与边界声明</h2>
-      <ul>
+    <div data-lang="zh-Hans">
+      <h1>Mireve（迷屿）用户服务协议</h1>
+      <div class="meta">适用产品：Mireve（迷屿）iOS 应用 · 运营主体：四川宏图凯捷科技有限公司 · 更新日期：2026 年 12 月</div>
+      <section><h2>一、服务定位与边界声明</h2><ul>
         <li>Mireve（迷屿）是一款基于人工智能辅助生成的正念冥想、目标可视化与积极心理伴听应用。</li>
         <li>本应用不作任何现实结果保证，不提供超自然或玄学断言；不提供医疗诊断、心理治疗或药物替代建议；亦不提供金融投资建议或收益承诺。</li>
         <li>应用内定制故事、每日一刻与合成音频均附带显式「AI 生成内容」提示及隐式元数据标识，请勿去除、篡改标识后冒充人工原创传播。</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>二、账号注册、内容规范与账号注销</h2>
-      <ul>
-        <li>你需通过本人有效手机号码经短信验证码验证登录（正式上线后经认证短信通道下发）。</li>
+      </ul></section>
+      <section><h2>二、账号注册、内容规范与账号注销</h2><ul>
+        <li>你可通过 Apple 登录或本人有效手机号码验证码登录。</li>
         <li>在问卷、愿望描述与改写指令中，请勿输入违法违规、违背公序良俗、自伤诱导、虚假医疗疗效或金融保本高额收益承诺等高风险内容。</li>
         <li>你可以随时在「我的 → 应用设置与账号管理 → 账号注销」发起永久注销；注销前如持有有效 Apple 自动续期订阅，请先前往 iOS「设置 → Apple 账户 → 订阅」关闭自动续期。</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2>三、会员订阅、免费试用与自动续费规则</h2>
-      <ul>
+      </ul></section>
+      <section><h2>三、会员订阅、免费试用与自动续费规则</h2><ul>
         <li>Mireve 会员订阅统一通过 Apple App Store 应用内购买（IAP）结算，套餐价格、试用天数与配额规则以应用内付费页及 Apple 账单确认页展示为准。</li>
         <li>若享有免费试用期，请在试用期结束前至少 24 小时手动取消；未取消将在期满后按确认价格自动续期扣费。</li>
         <li>自动续期订阅会在当前计费周期结束前 24 小时内由 Apple 扣费并顺延一个周期。退款及账单争议依据 Apple App Store 政策处理。</li>
-      </ul>
-    </section>
+      </ul></section>
+      <section><h2>四、声音复刻与本人授权声明</h2><ul>
+        <li>个人声音复刻与跟读录音功能（如当前版本开放）仅限本人真实录制并自愿授权使用，严禁上传他人声纹或用于侵权、误导及违法用途。</li>
+      </ul></section>
+      <section><h2>五、联系方式</h2><p>如对本协议有任何疑问，请联系：<a href="mailto:wangchen123490@163.com">wangchen123490@163.com</a>。</p></section>
+    </div>
 
-    <section>
-      <h2>四、声音复刻与本人授权声明</h2>
-      <ul>
-        <li>个人声音复刻与跟读录音功能（如当前版本开放）仅限本人真实录制并自愿授权使用，仅用于生成你个人的正向故事与肯定语朗读。</li>
-        <li>严禁上传他人声纹、伪造他人声音或用于任何侵权、误导及违法用途。你可以随时在声线管理页删除个人录音样本与声纹档案。</li>
-      </ul>
-    </section>
+    <div data-lang="zh-Hant">
+      <h1>Mireve（迷嶼）使用者服務條款</h1>
+      <div class="meta">適用產品：Mireve（迷嶼）iOS 應用 · 營運主體：四川宏圖凱捷科技有限公司 · 更新日期：2026 年 12 月</div>
+      <section><h2>一、服務定位與邊界聲明</h2><ul>
+        <li>Mireve（迷嶼）是一款結合人工智慧輔助生成的正念冥想、目標視覺化與正向心理伴聽應用。</li>
+        <li>本應用不作任何現實結果保證，不提供醫療診斷、心理治療或藥物替代建議，亦不提供金融投資建議或收益承諾。</li>
+        <li>應用內客製化故事、今日一刻與合成音訊皆附帶「AI 生成內容」標示，請勿移除或竄改標示後冒充人工原創散播。</li>
+      </ul></section>
+      <section><h2>二、帳號註冊、內容規範與刪除帳號</h2><ul>
+        <li>你可透過 Apple 登入或有效手機號碼驗證碼登入使用本服務。</li>
+        <li>請勿在問卷、願景描述或改寫指令中輸入違法、自傷誘導、虛假醫療療效或金融保本承諾等高風險內容。</li>
+        <li>你可隨時於「我的 → 應用設定與帳號管理 → 註銷帳號」永久刪除帳號；若持有有效 Apple 自動續訂會員，請先至 iOS「設定 → Apple 帳號 → 訂閱項目」取消續訂。</li>
+      </ul></section>
+      <section><h2>三、會員訂閱、免費試用與自動續訂</h2><ul>
+        <li>Mireve 會員訂閱統一透過 Apple App Store App 內購買（IAP）結算，價格、試用期與配額以 App 內訂閱頁及 Apple 確認頁面為準。</li>
+        <li>若包含免費試用期，請於試用結束前至少 24 小時取消；未取消將於期滿後依確認價格自動續訂扣款。</li>
+        <li>自動續訂將於本期結束前 24 小時內由 Apple 扣款順延。退款與帳單問題依 Apple App Store 政策處理。</li>
+      </ul></section>
+      <section><h2>四、聲音授權聲明</h2><ul>
+        <li>個人聲音授權與跟讀錄音功能（如該地區開放）僅限本人真實錄製並自願授權使用，嚴禁上傳他人聲紋或用於侵權及不法用途。</li>
+      </ul></section>
+      <section><h2>五、聯絡方式</h2><p>如對本條款有任何疑問，請聯絡：<a href="mailto:wangchen123490@163.com">wangchen123490@163.com</a>。</p></section>
+    </div>
 
-    <section>
-      <h2>五、联系方式</h2>
-      <p>如对本协议有任何疑问，请联系：<a href="mailto:wangchen123490@163.com">wangchen123490@163.com</a>。</p>
-    </section>
+    <div data-lang="en">
+      <h1>Mireve Terms of Service</h1>
+      <div class="meta">Product: Mireve iOS App · Operator: Sichuan Hongtu Kaijie Technology Co., Ltd. · Updated: December 2026</div>
+      <section><h2>1. Service Scope &amp; Disclaimer</h2><ul>
+        <li>Mireve provides AI-assisted mindfulness, relaxation, and present-tense goal visualization audio experiences.</li>
+        <li>Mireve does not guarantee real-world outcomes and does not offer medical, mental health therapy, medication, or financial investment advice.</li>
+        <li>Generated stories, daily reflections, and synthesized speech carry AI-generated labels and metadata. Do not strip provenance markers to misrepresent generated content.</li>
+      </ul></section>
+      <section><h2>2. Account, Acceptable Use &amp; Deletion</h2><ul>
+        <li>You may sign in using Sign in with Apple or a supported verified phone number.</li>
+        <li>Do not submit unlawful, self-harm, deceptive medical, or guaranteed-return financial content into prompts or rewrite requests.</li>
+        <li>You can permanently delete your account anytime in Profile → Settings → Delete Account. Please cancel any active Apple auto-renewing subscription first in iOS Settings → Apple Account → Subscriptions.</li>
+      </ul></section>
+      <section><h2>3. Subscriptions, Free Trials &amp; Auto-Renewal</h2><ul>
+        <li>Memberships are billed through Apple App Store In-App Purchase. Exact regional prices, trials, and quotas appear on the paywall and Apple confirmation sheet.</li>
+        <li>Cancel at least 24 hours before a free trial ends to avoid renewal charges. Subscriptions renew automatically unless canceled at least 24 hours before the end of the current period.</li>
+        <li>Refunds and billing disputes are handled according to Apple App Store policies.</li>
+      </ul></section>
+      <section><h2>4. Personal Voice Authorization</h2><ul>
+        <li>Where available, personal voice cloning and recording features are strictly limited to your own voice with explicit consent. Uploading another person’s voice without authorization is prohibited.</li>
+      </ul></section>
+      <section><h2>5. Contact</h2><p>Questions about these terms may be sent to <a href="mailto:wangchen123490@163.com">wangchen123490@163.com</a>.</p></section>
+    </div>
   </main>
+
+  <script>
+    (function () {
+      var TITLES = {
+        'zh-Hans': '用户服务协议 — Mireve（迷屿）',
+        'zh-Hant': '使用者服務條款 — Mireve（迷嶼）',
+        'en': 'Terms of Service — Mireve'
+      };
+      function resolveLang() {
+        var q = new URLSearchParams(window.location.search).get('lang');
+        if (q && TITLES[q]) return q;
+        try {
+          var saved = localStorage.getItem('mireve_web_lang');
+          if (saved && TITLES[saved]) return saved;
+        } catch (e) {}
+        var nav = (navigator.language || '').toLowerCase();
+        if (nav.indexOf('zh-hk') === 0 || nav.indexOf('zh-tw') === 0 || nav.indexOf('zh-mo') === 0 || nav.indexOf('zh-hant') !== -1) return 'zh-Hant';
+        if (nav.indexOf('en') === 0) return 'en';
+        return 'zh-Hans';
+      }
+      function applyLang(lang) {
+        document.documentElement.lang = lang;
+        document.title = TITLES[lang];
+        try { localStorage.setItem('mireve_web_lang', lang); } catch (e) {}
+        document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang);
+        });
+      }
+      document.querySelectorAll('[data-set-lang]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var lang = btn.getAttribute('data-set-lang');
+          applyLang(lang);
+          var url = new URL(window.location.href);
+          url.searchParams.set('lang', lang);
+          window.history.replaceState({}, '', url.toString());
+        });
+      });
+      applyLang(resolveLang());
+    })();
+  </script>
 </body>
 </html>
